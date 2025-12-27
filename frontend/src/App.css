@@ -1,0 +1,87 @@
+/* 1. Global Reset - Critical for the Green bars to touch the edges */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden; /* Prevents scrollbars on the main window */
+  background-color: #f8fafc;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* 2. Main Container */
+.app {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 3. Healthcare LiveKit Component Overrides */
+/* This makes the LiveKit buttons look like a professional medical app */
+.lk-control-bar {
+  background-color: white !important;
+  border: 1px solid #d1fae5 !important;
+  border-radius: 12px !important;
+  padding: 10px 20px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+  gap: 15px !important;
+}
+
+/* Override the standard LiveKit button style */
+.lk-button {
+  color: #059669 !important; /* Medical Green */
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s ease !important;
+}
+
+.lk-button:hover {
+  background-color: #f0fdf4 !important;
+  border-color: #059669 !important;
+}
+
+/* Special styling for the End Call/Disconnect button */
+.lk-disconnect-button {
+  background-color: #ef4444 !important;
+  color: white !important;
+  font-weight: bold !important;
+  padding: 0 20px !important;
+}
+
+.lk-disconnect-button:hover {
+  background-color: #dc2626 !important;
+}
+
+/* 4. Healthcare Controls Utility */
+.healthcare-controls button {
+  background-color: white !important;
+  color: #059669 !important;
+  border-radius: 8px !important;
+  font-weight: 600;
+}
+
+/* 5. Custom Scrollbar for Transcript Area */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
